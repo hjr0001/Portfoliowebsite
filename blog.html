@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blog | Harshal John Robson</title>
+
+<!-- Modern Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root {
+--bg-base: #FFFFFF;
+--bg-subtle: #F8FAFC;
+--bg-card: #FFFFFF;
+--border-light: #E2E8F0;
+--border-hover: #CBD5E1;
+--text-main: #0F172A;
+--text-muted: #64748B;
+--text-subtle: #94A3B8;
+--accent: #2563EB;
+--accent-soft: #EFF6FF;
+--accent-green: #10B981;
+--radius-md: 12px;
+--radius-lg: 18px;
+--shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+--shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.06);
+--shadow-lg: 0 16px 32px -6px rgba(15, 23, 42, 0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+color: var(--text-main);
+line-height: 1.6;
+-webkit-font-smoothing: antialiased;
+/* Standard-blog reading background: warm paper gradient + soft dotted texture */
+background-color: #FBFAF8;
+background-image:
+radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 0),
+linear-gradient(180deg, #FFFFFF 0%, #FBFAF8 240px, #F6F5F2 100%);
+background-size: 24px 24px, 100% 100%;
+background-attachment: fixed;
+min-height: 100vh;
+}
+
+.container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+.container-narrow { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+/* Header / Navbar (shared with index) */
+header.site-header {
+position: sticky; top: 0; z-index: 50;
+background: rgba(255, 255, 255, 0.85);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid var(--border-light);
+}
+.nav-container { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 32px; }
+.brand-logo {
+font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 700;
+color: var(--text-main); text-decoration: none; letter-spacing: -0.02em;
+display: flex; align-items: center; gap: 10px;
+}
+.status-dot { width: 8px; height: 8px; background: var(--accent-green); border-radius: 50%; position: relative; }
+.status-dot::after {
+content: ''; position: absolute; inset: -4px; background: var(--accent-green);
+border-radius: 50%; opacity: 0.35; animation: pulse 2s infinite ease-out;
+}
+@keyframes pulse { 0% { transform: scale(0.8); opacity: 0.5; } 100% { transform: scale(2.2); opacity: 0; } }
+nav.nav-links { display: flex; flex: 1; align-items: center; justify-content: center; gap: 24px; }
+nav.nav-links a {
+color: var(--text-muted); text-decoration: none; font-size: 0.92rem;
+font-weight: 500; transition: color 0.15s ease;
+}
+nav.nav-links a:hover { color: var(--text-main); }
+nav.nav-links a.active { color: var(--text-main); font-weight: 600; }
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.brand-logo, nav.nav-links a { white-space: nowrap; }
+
+.btn {
+display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px;
+font-size: 0.88rem; font-weight: 600; border-radius: 10px; text-decoration: none;
+transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); cursor: pointer; border: 1px solid transparent;
+}
+.btn-primary { background-color: var(--text-main); color: #FFFFFF; }
+.btn-primary:hover { background-color: #1E293B; transform: translateY(-1px); }
+.btn-secondary { background-color: #FFFFFF; color: var(--text-main); border-color: var(--border-light); }
+.btn-secondary:hover { background-color: var(--bg-subtle); border-color: var(--border-hover); }
+.btn-icon { padding: 9px; border-radius: 10px; color: var(--text-muted); border: 1px solid var(--border-light); background: #FFFFFF; }
+.btn-icon:hover { color: var(--text-main); border-color: var(--border-hover); background: var(--bg-subtle); }
+
+/* Blog Masthead */
+.blog-masthead { padding: 72px 0 40px; text-align: center; }
+.blog-kicker {
+display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+background: var(--accent-soft); border: 1px solid #DBEAFE; border-radius: 9999px;
+font-size: 0.8rem; font-weight: 600; color: var(--accent); margin-bottom: 20px;
+}
+.blog-masthead h1 {
+font-family: 'Space Grotesk', sans-serif; font-size: 2.8rem; line-height: 1.1;
+letter-spacing: -0.03em; margin-bottom: 16px; color: var(--text-main);
+}
+.blog-masthead p {
+font-size: 1.1rem; color: var(--text-muted); max-width: 620px; margin: 0 auto;
+}
+
+/* Category filter row */
+.cat-row {
+display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+margin: 32px 0 8px;
+}
+.cat-pill {
+background: #FFFFFF; border: 1px solid var(--border-light); color: var(--text-muted);
+padding: 7px 16px; border-radius: 9999px; font-size: 0.82rem; font-weight: 600;
+cursor: pointer; transition: all 0.15s ease;
+}
+.cat-pill:hover { border-color: var(--border-hover); color: var(--text-main); }
+.cat-pill.active { background: var(--text-main); color: #FFFFFF; border-color: var(--text-main); }
+
+/* Featured post */
+.featured-post {
+display: grid; grid-template-columns: 1.1fr 1fr; gap: 0;
+background: #FFFFFF; border: 1px solid var(--border-light);
+border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md);
+margin: 36px 0 48px; text-decoration: none; color: inherit;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.featured-post:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.featured-media {
+background: linear-gradient(135deg, #1E293B 0%, #2563EB 100%);
+min-height: 300px; position: relative; display: flex; align-items: center; justify-content: center;
+color: #FFFFFF; overflow: hidden;
+}
+.featured-media img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.featured-media .ph-icon { position: relative; z-index: 1; opacity: 0.9; }
+.featured-body { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+.post-tag {
+display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+letter-spacing: 0.05em; color: var(--accent); background: var(--accent-soft);
+padding: 3px 10px; border-radius: 6px; margin-bottom: 14px; width: fit-content;
+}
+.featured-body h2 {
+font-family: 'Space Grotesk', sans-serif; font-size: 1.7rem; line-height: 1.25;
+letter-spacing: -0.02em; margin-bottom: 14px;
+}
+.featured-body p { font-family: 'Lora', Georgia, serif; font-size: 1.02rem; color: var(--text-muted); margin-bottom: 20px; }
+
+.post-meta { display: flex; align-items: center; gap: 14px; font-size: 0.82rem; color: var(--text-subtle); }
+.post-meta span { display: inline-flex; align-items: center; gap: 5px; }
+
+/* Posts grid */
+.section-label {
+font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700;
+color: var(--text-main); margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
+}
+.posts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 64px; }
+.post-card {
+background: #FFFFFF; border: 1px solid var(--border-light); border-radius: var(--radius-lg);
+overflow: hidden; box-shadow: var(--shadow-sm); text-decoration: none; color: inherit;
+display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.post-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+.post-thumb { height: 150px; background: var(--bg-subtle); position: relative; display: flex; align-items: center; justify-content: center; color: var(--text-subtle); }
+.post-thumb.grad-1 { background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%); }
+.post-thumb.grad-2 { background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%); }
+.post-thumb.grad-3 { background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%); }
+.post-thumb img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.post-card-body { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+.post-card-body h3 {
+font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; line-height: 1.3;
+letter-spacing: -0.01em; margin-bottom: 10px;
+}
+.post-card-body p { font-family: 'Lora', Georgia, serif; font-size: 0.92rem; color: var(--text-muted); margin-bottom: 18px; flex: 1; }
+
+/* Draft badge */
+.draft-badge {
+font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+color: #B45309; background: #FEF3C7; border: 1px solid #FDE68A; padding: 2px 8px;
+border-radius: 6px; margin-left: 8px;
+}
+
+/* Newsletter / subscribe strip */
+.subscribe-strip {
+background: #FFFFFF; border: 1px solid var(--border-light); border-radius: var(--radius-lg);
+padding: 40px; text-align: center; box-shadow: var(--shadow-sm); margin-bottom: 72px;
+}
+.subscribe-strip h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; margin-bottom: 8px; }
+.subscribe-strip p { color: var(--text-muted); margin-bottom: 20px; }
+
+/* Footer */
+footer.site-footer { border-top: 1px solid var(--border-light); padding: 32px 0; background: #FFFFFF; }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.85rem; color: var(--text-muted); }
+
+@media (max-width: 900px) {
+.featured-post { grid-template-columns: 1fr; }
+.featured-media { min-height: 200px; }
+.posts-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 1040px) {
+nav.nav-links { gap: 18px; }
+nav.nav-links a { font-size: 0.86rem; }
+.brand-logo { font-size: 1.05rem; }
+}
+@media (max-width: 960px) {
+.nav-container { gap: 20px; }
+nav.nav-links { gap: 14px; }
+.header-actions .btn-icon { display: none; }
+}
+
+@media (max-width: 820px) {
+.nav-container { gap: 12px; }
+nav.nav-links { gap: 10px; }
+nav.nav-links a { font-size: 0.8rem; }
+.brand-logo { font-size: 0.98rem; }
+.header-actions .btn-secondary { padding: 7px 12px; font-size: 0.8rem; }
+}
+
+@media (max-width: 700px) {
+nav.nav-links { display: none; }
+}
+@media (max-width: 640px) {
+nav.nav-links { display: none; }
+.blog-masthead h1 { font-size: 2.1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header (shared ribbon) -->
+<header class="site-header">
+<div class="container nav-container">
+<a href="index.html#hero" class="brand-logo">
+<span class="status-dot"></span>
+Harshal John Robson
+</a>
+<nav class="nav-links">
+<a href="index.html#projects">Selected Work</a>
+<a href="index.html#experience">Background</a>
+<a href="index.html#skills">Competencies</a>
+<a href="blog.html" class="active">Blog</a>
+<a href="resources.html">Resources</a>
+<a href="index.html#contact">Contact</a>
+</nav>
+<div class="header-actions">
+<a href="https://github.com/hjr0001" target="_blank" class="btn btn-icon">
+<img src="assets/webfonts/github-svgrepo-com.svg" alt="GitHub" style="width: 18px; height: 18px;">
+</a>
+<a href="https://www.linkedin.com/in/harshal-john-robson" target="_blank" class="btn btn-icon">
+<img src="assets/webfonts/linkedin_com.svg" alt="LinkedIn" style="width: 18px; height: 18px;">
+</a>
+<a href="assets/Harshal_John_Robson_CV_ATS.docx.pdf" target="_blank" class="btn btn-secondary">Resume</a>
+</div>
+</div>
+</header>
+
+<main>
+<!-- Masthead -->
+<section class="blog-masthead">
+<div class="container-narrow">
+<div class="blog-kicker">
+<i data-lucide="pen-line" style="width: 14px; height: 14px;"></i>
+Notes on analytics, data & decision science
+</div>
+<h1>The Analyst's Log</h1>
+<p>Writing about data analysis, Power BI, forecasting, SQL, and the lessons I pick up building projects and preparing for certifications.</p>
+
+<!-- Category filter (optional, filters the grid below) -->
+<div class="cat-row">
+<button class="cat-pill active" onclick="filterPosts('all', event)">All</button>
+<button class="cat-pill" onclick="filterPosts('powerbi', event)">Power BI</button>
+<button class="cat-pill" onclick="filterPosts('excel', event)">Excel</button>
+<button class="cat-pill" onclick="filterPosts('sql', event)">SQL</button>
+<button class="cat-pill" onclick="filterPosts('career', event)">Career & Certs</button>
+</div>
+</div>
+</section>
+
+<div class="container">
+
+<!-- =========================================================
+FEATURED POST
+Duplicate/replace this block to change the top story.
+========================================================= -->
+<a href="#" class="featured-post" data-category="powerbi">
+<div class="featured-media">
+<!-- Replace the icon with: <img src="images/blog/your-cover.jpg" alt="..."> -->
+<i data-lucide="line-chart" class="ph-icon" style="width: 72px; height: 72px;"></i>
+</div>
+<div class="featured-body">
+<span class="post-tag">Power BI</span>
+<h2>Building a KPI dashboard that executives actually read</h2>
+<p>How I structure a Power BI report around the three questions a decision-maker asks first — and the layout choices that keep a page from becoming noise.</p>
+<div class="post-meta">
+<span><i data-lucide="calendar" style="width: 14px; height: 14px;"></i> Coming soon</span>
+<span><i data-lucide="clock" style="width: 14px; height: 14px;"></i> 6 min read</span>
+</div>
+</div>
+</a>
+
+<!-- =========================================================
+RECENT POSTS GRID
+To add a post, copy one <a class="post-card"> ... </a> block,
+set its data-category, title, excerpt, date and read time,
+and point href to the post's page (e.g. posts/my-post.html).
+========================================================= -->
+<div class="section-label">
+<i data-lucide="newspaper" style="width: 18px; height: 18px; color: var(--accent);"></i>
+Recent posts
+</div>
+
+<div class="posts-grid" id="postsGrid">
+
+<!-- Post card 1 -->
+<a href="#" class="post-card" data-category="powerbi">
+<div class="post-thumb grad-1">
+<i data-lucide="bar-chart-3" style="width: 40px; height: 40px;"></i>
+</div>
+<div class="post-card-body">
+<span class="post-tag">Power BI</span>
+<h3>DAX measures I reuse in every report <span class="draft-badge">Draft</span></h3>
+<p>A small library of time-intelligence and ranking measures that saves me an hour on each new dashboard.</p>
+<div class="post-meta">
+<span><i data-lucide="calendar" style="width: 14px; height: 14px;"></i> Coming soon</span>
+<span><i data-lucide="clock" style="width: 14px; height: 14px;"></i> 5 min</span>
+</div>
+</div>
+</a>
+
+<!-- Post card 2 -->
+<a href="#" class="post-card" data-category="excel">
+<div class="post-thumb grad-2">
+<i data-lucide="table-2" style="width: 40px; height: 40px;"></i>
+</div>
+<div class="post-card-body">
+<span class="post-tag">Excel</span>
+<h3>From VLOOKUP to XLOOKUP: cleaning up my lookups <span class="draft-badge">Draft</span></h3>
+<p>Why I switched, the gotchas with exact-match defaults, and a before/after on a real pricing sheet.</p>
+<div class="post-meta">
+<span><i data-lucide="calendar" style="width: 14px; height: 14px;"></i> Coming soon</span>
+<span><i data-lucide="clock" style="width: 14px; height: 14px;"></i> 4 min</span>
+</div>
+</div>
+</a>
+
+<!-- Post card 3 -->
+<a href="#" class="post-card" data-category="career">
+<div class="post-thumb grad-3">
+<i data-lucide="award" style="width: 40px; height: 40px;"></i>
+</div>
+<div class="post-card-body">
+<span class="post-tag">Career & Certs</span>
+<h3>My PL-300 study plan, week by week <span class="draft-badge">Draft</span></h3>
+<p>The resources, practice datasets, and schedule I'm using to prep for the Power BI Data Analyst exam.</p>
+<div class="post-meta">
+<span><i data-lucide="calendar" style="width: 14px; height: 14px;"></i> Coming soon</span>
+<span><i data-lucide="clock" style="width: 14px; height: 14px;"></i> 7 min</span>
+</div>
+</div>
+</a>
+
+</div>
+
+<!-- Subscribe / follow strip -->
+<div class="subscribe-strip">
+<h3>Want new posts as I publish them?</h3>
+<p>Follow along on LinkedIn or check the GitHub for the code behind each write-up.</p>
+<div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+<a href="https://www.linkedin.com/in/harshal-john-robson" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+<i data-lucide="linkedin" style="width: 16px; height: 16px;"></i> Follow on LinkedIn
+</a>
+<a href="https://github.com/hjr0001" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+<i data-lucide="github" style="width: 16px; height: 16px;"></i> GitHub
+</a>
+</div>
+</div>
+
+</div>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+<div class="container footer-inner">
+<div>&copy; Harshal John Robson. All rights reserved.</div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+<a href="index.html" style="color: inherit; text-decoration: none;">Home</a>
+<a href="resources.html" style="color: inherit; text-decoration: none;">Resources</a>
+<a href="https://github.com/hjr0001" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">GitHub</a>
+<a href="https://www.linkedin.com/in/harshal-john-robson" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">LinkedIn</a>
+</div>
+</div>
+</footer>
+
+<script>
+lucide.createIcons();
+
+// Simple client-side category filter for the posts grid + featured post
+function filterPosts(category, evt) {
+const cards = document.querySelectorAll('#postsGrid .post-card');
+const featured = document.querySelector('.featured-post');
+document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+if (evt && evt.target) evt.target.classList.add('active');
+
+cards.forEach(card => {
+const match = category === 'all' || card.getAttribute('data-category') === category;
+card.style.display = match ? 'flex' : 'none';
+});
+if (featured) {
+const fMatch = category === 'all' || featured.getAttribute('data-category') === category;
+featured.style.display = fMatch ? 'grid' : 'none';
+}
+}
+</script>
+</body>
+</html>
